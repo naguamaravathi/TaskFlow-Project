@@ -30,13 +30,6 @@ Version Control: Demonstrates teamwork readiness.
 
 Business Relevance: A task management system is practical and impressive. Give me this project in advanced ,interactive and in attractive way. Add the features that i included, outcome should be the topics i gave you so that i want to learn it in practical way.
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://project-gleam-desk.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/75f91095-3eb7-4f06-ab54-e4b125ff88ed).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
