@@ -1,0 +1,180 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-up: slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scale-in: scale-in 0.3s ease-out both;
+}
+
+:root {
+  --radius: 0.85rem;
+  --background: #0a0d14;
+  --foreground: #eaf2ff;
+  --surface: #111623;
+  --surface-2: #161d2e;
+  --card: #111623;
+  --card-foreground: #eaf2ff;
+  --popover: #111623;
+  --popover-foreground: #eaf2ff;
+  --primary: #22d3ee;            /* cyan */
+  --primary-foreground: #04121a;
+  --secondary: #161d2e;
+  --secondary-foreground: #eaf2ff;
+  --muted: #1c2440;
+  --muted-foreground: #8a96b3;
+  --accent: #ec4899;             /* pink */
+  --accent-foreground: #1a0612;
+  --destructive: #f43f5e;
+  --destructive-foreground: #fff;
+  --success: #34d399;            /* green */
+  --warning: #fb923c;            /* orange */
+  --info: #22d3ee;
+  --border: #1f2742;
+  --input: #161d2e;
+  --ring: #22d3ee;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px var(--border), 0 0 24px -6px color-mix(in oklab, var(--primary) 50%, transparent); }
+  50%      { box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 60%, transparent), 0 0 40px -4px color-mix(in oklab, var(--accent) 55%, transparent); }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  body {
+    background-image:
+      radial-gradient(900px 600px at 5% -10%, rgba(34,211,238,0.18), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(236,72,153,0.16), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(251,146,60,0.12), transparent 60%),
+      radial-gradient(700px 500px at 0% 100%, rgba(52,211,153,0.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+  /* Smooth, consistent transitions across the app */
+  a, button, [role="button"], .glass, .card, input, textarea, select {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms ease,
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      opacity 220ms ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: color-mix(in oklab, var(--surface) 72%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+  }
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 10px 40px -10px color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #22d3ee 0%, #ec4899 55%, #fb923c 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hover-lift {
+    will-change: transform, box-shadow;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent),
+      0 18px 40px -12px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .hover-glow:hover {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--primary) 55%, transparent),
+      0 0 28px -4px color-mix(in oklab, var(--primary) 55%, transparent),
+      0 0 48px -10px color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+  .btn-glow {
+    position: relative;
+  }
+  .btn-glow:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow:
+      0 0 24px -4px color-mix(in oklab, var(--primary) 65%, transparent),
+      0 0 40px -10px color-mix(in oklab, var(--accent) 55%, transparent);
+  }
+  .animate-fade-in { animation: fade-in 0.5s ease-out both; }
+  .animate-slide-up { animation: slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-scale-in { animation: scale-in 0.3s ease-out both; }
+  .animate-glow { animation: glow-pulse 3.2s ease-in-out infinite; }
+
+  .stagger > * { animation: slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .stagger > *:nth-child(1) { animation-delay: 40ms; }
+  .stagger > *:nth-child(2) { animation-delay: 90ms; }
+  .stagger > *:nth-child(3) { animation-delay: 140ms; }
+  .stagger > *:nth-child(4) { animation-delay: 190ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 290ms; }
+  .stagger > *:nth-child(7) { animation-delay: 340ms; }
+  .stagger > *:nth-child(8) { animation-delay: 390ms; }
+}
+
+/* Apply hover lift + entry animation to all cards/glass surfaces */
+.glass { animation: slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.glass:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
+    0 16px 40px -14px color-mix(in oklab, var(--accent) 40%, transparent);
+}
